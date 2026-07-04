@@ -67,14 +67,15 @@ export function validateMechanism(data) {
       }
     }
 
+    // Optional cosmetic fields — warn but don't fail
     if (step.flaskState && !VALID_FLASK_STATES.has(step.flaskState)) {
-      errors.push(`${prefix}: invalid flaskState "${step.flaskState}"`);
+      console.warn(`${prefix}: unknown flaskState "${step.flaskState}" — ignoring`);
     }
     if (step.flaskEffect && !VALID_FLASK_EFFECTS.has(step.flaskEffect)) {
-      errors.push(`${prefix}: invalid flaskEffect "${step.flaskEffect}"`);
+      console.warn(`${prefix}: unknown flaskEffect "${step.flaskEffect}" — ignoring`);
     }
     if (step.temperature && !VALID_TEMPERATURES.has(step.temperature)) {
-      errors.push(`${prefix}: invalid temperature "${step.temperature}"`);
+      console.warn(`${prefix}: unknown temperature "${step.temperature}" — ignoring`);
     }
   });
 

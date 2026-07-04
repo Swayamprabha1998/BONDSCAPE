@@ -10,6 +10,8 @@ export default function AIMode({ overview = false, onOverviewToggle }) {
   const [mechanism,  setMechanism]  = useState(null);
   const [predicting, setPredicting] = useState(false);
   const [error,      setError]      = useState('');
+  const [r1,         setR1]         = useState('');
+  const [r2,         setR2]         = useState('');
 
   const sound     = useSound();
   const mech      = useMechanism(mechanism);
@@ -24,7 +26,6 @@ export default function AIMode({ overview = false, onOverviewToggle }) {
   const { speak, cancel } = useNarration({ onStepComplete: advanceStep, sound });
   cancelRef.current = cancel;
 
-  // Pause when entering overview
   useEffect(() => {
     if (overview) {
       cancelRef.current?.();
@@ -32,7 +33,6 @@ export default function AIMode({ overview = false, onOverviewToggle }) {
     }
   }, [overview]); // eslint-disable-line
 
-  // Run animation + narration whenever step changes while playing
   useEffect(() => {
     if (!mech.currentStep || !mech.playing) return;
     cancelRef.current?.();
@@ -62,7 +62,7 @@ export default function AIMode({ overview = false, onOverviewToggle }) {
   const handleNext = useCallback(() => { cancelRef.current?.(); mech.nextStep(); }, [mech.nextStep]);
   const handlePrev = useCallback(() => { cancelRef.current?.(); mech.prevStep(); }, [mech.prevStep]);
 
-  const handlePredict = useCallback(async (r1, r2) => {
+  const handlePredict = useCallback(async () => {
     if (!r1.trim() || !r2.trim()) return;
     setError('');
     setPredicting(true);
@@ -83,7 +83,8 @@ export default function AIMode({ overview = false, onOverviewToggle }) {
       }
       const { valid, errors } = validateMechanism(data.mechanism);
       if (!valid) {
-        setError(`Chemistry check failed: ${errors[0]}. Please try different reactants.`);
+        console.error('Validation errors:', errors);
+        setError(`Chemistry check failed: ${errors.join('; ')}. Please try different reactants.`);
         setPredicting(false);
         return;
       }
@@ -98,10 +99,59 @@ export default function AIMode({ overview = false, onOverviewToggle }) {
     } finally {
       setPredicting(false);
     }
-  }, [mech]);
+  }, [r1, r2, mech]);
 
   return (
     <div style={{ width: '100%', height: '100%', position: 'relative', background: '#080b14' }}>
+
+      {/* ── Top input bar ── */}
+      {!overview && (
+        <div style={{
+          position: 'absolute', top: 14, left: 14, right: 250, zIndex: 10,
+          display: 'flex', gap: 8,
+        }}>
+          <input
+            value={r1}
+            onChange={e => setR1(e.target.value)}
+            onKeyDown={e => e.key === 'Enter' && handlePredict()}
+            placeholder="Reactant 1 (e.g. acetaldehyde)"
+            style={{
+              flex: 1, padding: '7px 12px', borderRadius: 20,
+              border: '0.5px solid rgba(255,255,255,0.18)',
+              fontSize: 12, background: 'rgba(255,255,255,0.10)',
+              color: '#fff', outline: 'none', fontFamily: 'inherit',
+              backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)',
+            }}
+          />
+          <input
+            value={r2}
+            onChange={e => setR2(e.target.value)}
+            onKeyDown={e => e.key === 'Enter' && handlePredict()}
+            placeholder="Reactant 2 (e.g. NaOH)"
+            style={{
+              flex: 1, padding: '7px 12px', borderRadius: 20,
+              border: '0.5px solid rgba(255,255,255,0.18)',
+              fontSize: 12, background: 'rgba(255,255,255,0.10)',
+              color: '#fff', outline: 'none', fontFamily: 'inherit',
+              backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)',
+            }}
+          />
+          <button
+            onClick={handlePredict}
+            disabled={predicting || !r1.trim() || !r2.trim()}
+            style={{
+              padding: '7px 16px', borderRadius: 20,
+              background: predicting ? 'rgba(100,100,100,0.5)' : '#378ADD',
+              color: '#fff', border: 'none',
+              fontSize: 12, fontWeight: 600, fontFamily: 'inherit',
+              cursor: predicting ? 'not-allowed' : 'pointer',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {predicting ? 'Predicting…' : 'Predict'}
+          </button>
+        </div>
+      )}
 
       {/* Placeholder */}
       {!mechanism && (
@@ -113,7 +163,7 @@ export default function AIMode({ overview = false, onOverviewToggle }) {
         }}>
           <div style={{ fontSize: 52, filter: 'grayscale(0.2)' }}>⚗️</div>
           <div style={{ fontSize: 15, fontWeight: 600, color: 'rgba(180,200,255,0.7)', letterSpacing: '0.02em' }}>
-            Enter two reactants below to predict the mechanism
+            Enter two reactants above to predict the mechanism
           </div>
           {error && (
             <div style={{
@@ -175,10 +225,7 @@ export default function AIMode({ overview = false, onOverviewToggle }) {
         onTogglePlay={handleTogglePlay}
         onNext={handleNext}
         onPrev={handlePrev}
-        mode="ai"
         onUnlock={sound.unlock}
-        onPredict={handlePredict}
-        predicting={predicting}
       />
     </div>
   );

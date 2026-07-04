@@ -113,7 +113,6 @@ export default function FlagshipMode({ overview = false, onOverviewToggle }) {
         onTogglePlay={handleTogglePlay}
         onNext={handleNext}
         onPrev={handlePrev}
-        mode="flagship"
         onUnlock={sound.unlock}
       />
     </div>
