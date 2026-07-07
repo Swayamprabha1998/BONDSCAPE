@@ -156,19 +156,38 @@ function StepGroup({ step, active, arrowProgress }) {
   );
 }
 
+// ── Compute gap from a step centre: max atom extent in a given direction ────────
+function moleculeExtent(step, dir) {
+  // dir: THREE.Vector3 unit pointing FROM step centre TOWARD the connector
+  // Returns max dot product of any atom position with dir (minimum 1.5 units)
+  let maxDot = 1.5;
+  if (step?.atoms) {
+    for (const atom of step.atoms) {
+      const d = new THREE.Vector3(...atom.position).dot(dir);
+      if (d > maxDot) maxDot = d;
+    }
+  }
+  return maxDot;
+}
+
 // ── Directional connector arrow (world-space from→to) ─────────────────────────
-function ConnectorArrow({ fromPos, toPos, active }) {
+function ConnectorArrow({ fromPos, toPos, fromStep, toStep, active }) {
   const s   = new THREE.Vector3(...fromPos);
   const e   = new THREE.Vector3(...toPos);
   const dir = e.clone().sub(s);
   const len = dir.length();
   if (len < 0.5) return null;
 
-  const unit     = dir.clone().normalize();
-  const GAP      = 2.4;              // gap from step centre to shaft start/end
-  const CONE_H   = 0.38;
-  const shaftFrom = s.clone().add(unit.clone().multiplyScalar(GAP));
-  const coneCenter= e.clone().add(unit.clone().multiplyScalar(-GAP));
+  const unit    = dir.clone().normalize();
+  const BUFFER  = 0.7;   // clearance beyond the outermost atom
+  const CONE_H  = 0.38;
+
+  // Gap is driven by actual molecule extents in the arrow direction
+  const fromGap = moleculeExtent(fromStep,  unit.clone())             + BUFFER;
+  const toGap   = moleculeExtent(toStep,    unit.clone().negate())    + BUFFER;
+
+  const shaftFrom = s.clone().add(unit.clone().multiplyScalar(fromGap));
+  const coneCenter= e.clone().add(unit.clone().multiplyScalar(-toGap));
   const shaftTo   = coneCenter.clone().add(unit.clone().multiplyScalar(-CONE_H * 0.5));
   const shaftLen  = shaftFrom.distanceTo(shaftTo);
   if (shaftLen < 0.05) return null;
@@ -254,15 +273,19 @@ export default function MechanismCanvas({ steps, activeIndex, arrowProgress, ove
         );
       })}
 
-      {/* Connectors in world space — follow the snake path */}
-      {steps.slice(0, -1).map((_, i) => {
-        if (!overview && i + 1 > activeIndex) return null;
+      {/* Connectors — only in overview mode */}
+      {overview && steps.slice(0, -1).map((_, i) => {
         const fromPos = getStepPos(i);
         const toPos   = getStepPos(i + 1);
-        // Highlight connector just before the active step
-        const active  = !overview && i === activeIndex - 1;
         return (
-          <ConnectorArrow key={`conn-${i}`} fromPos={fromPos} toPos={toPos} active={active} />
+          <ConnectorArrow
+            key={`conn-${i}`}
+            fromPos={fromPos}
+            toPos={toPos}
+            fromStep={steps[i]}
+            toStep={steps[i + 1]}
+            active={false}
+          />
         );
       })}
     </Canvas>

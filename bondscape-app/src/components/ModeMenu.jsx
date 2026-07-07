@@ -1,9 +1,7 @@
 import { useState } from 'react';
 
 const MODES = [
-  { id: 'flagship',  label: 'Flagship',  icon: '⚗️' },
-  { id: 'ai',        label: 'AI Mode',   icon: '🤖' },
-  { id: 'rehearsal', label: 'Rehearsal', icon: '🎬' },
+  { id: 'library', label: 'Reactions', icon: '🔬' },
 ];
 
 export default function ModeMenu({ currentMode, onModeChange }) {

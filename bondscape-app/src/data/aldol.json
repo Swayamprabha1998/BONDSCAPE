@@ -929,7 +929,7 @@
       "label": "E1cb Dehydration",
       "speciesName": "Crotonaldehyde  (But-2-enal)",
       "speciesType": "product",
-      "narration": "Base removes the alpha hydrogen from C2. The electrons cascade: C2\u2013C3 becomes a double bond and the hydroxyl group leaves as water, giving the conjugated alpha-beta unsaturated aldehyde crotonaldehyde.",
+      "narration": "Base removes the alpha hydrogen. The electrons cascade: the carbon-carbon double bond forms and the hydroxyl group leaves as water, giving the conjugated alpha-beta unsaturated aldehyde, crotonaldehyde.",
       "atoms": [
         {
           "id": "c1",

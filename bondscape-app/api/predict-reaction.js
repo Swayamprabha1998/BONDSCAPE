@@ -41,7 +41,7 @@ Rules:
 - temperature must be one of: room, reflux, hot
 - Return ONLY the JSON, nothing else`;
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
   }
@@ -73,7 +73,18 @@ export default async function handler(req, res) {
       }),
     });
 
-    const data = await aiRes.json();
+    let data;
+    try {
+      data = await aiRes.json();
+    } catch {
+      return res.status(502).json({ ok: false, error: 'AI service returned unreadable data' });
+    }
+
+    if (!aiRes.ok) {
+      const upstream = data?.error?.message || 'AI service error';
+      return res.status(aiRes.status).json({ ok: false, error: upstream });
+    }
+
     const content = data.choices?.[0]?.message?.content;
 
     if (!content) {
@@ -82,7 +93,8 @@ export default async function handler(req, res) {
 
     let mechanism;
     try {
-      mechanism = JSON.parse(content);
+      const cleaned = String(content).trim().replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/, '');
+      mechanism = JSON.parse(cleaned);
     } catch {
       return res.status(500).json({ ok: false, error: 'AI returned invalid data. Please try again.' });
     }
@@ -94,3 +106,5 @@ export default async function handler(req, res) {
     return res.status(500).json({ ok: false, error: 'Server error. Please try again.' });
   }
 }
+
+module.exports = handler;

@@ -67,6 +67,7 @@ export default function AIMode({ overview = false, onOverviewToggle }) {
     setError('');
     setPredicting(true);
     cancelRef.current?.();
+    mech.setPlaying(false);
     mech.reset();
 
     try {
@@ -75,7 +76,15 @@ export default function AIMode({ overview = false, onOverviewToggle }) {
         headers: { 'Content-Type': 'application/json' },
         body:    JSON.stringify({ reactant1: r1.trim(), reactant2: r2.trim() }),
       });
-      const data = await res.json();
+      let data;
+      try {
+        data = await res.json();
+      } catch {
+        setError('API returned unreadable data. Please try again.');
+        setPredicting(false);
+        return;
+      }
+
       if (!res.ok || !data.ok) {
         setError(data.error || 'Prediction failed. Please try again.');
         setPredicting(false);
@@ -93,7 +102,7 @@ export default function AIMode({ overview = false, onOverviewToggle }) {
     } catch {
       setError(
         navigator.onLine
-          ? 'Network error. Please check your connection and try again.'
+          ? 'Network/API error. If running locally, start with `vercel dev` so /api routes work.'
           : 'No internet connection. Use Rehearsal Mode to practice offline.'
       );
     } finally {
@@ -153,6 +162,18 @@ export default function AIMode({ overview = false, onOverviewToggle }) {
         </div>
       )}
 
+      {/* API / validation errors */}
+      {error && (
+        <div style={{
+          position: 'absolute', top: 58, left: 14, right: 14, zIndex: 12,
+          background: 'rgba(80,10,10,0.9)', border: '0.5px solid rgba(200,80,80,0.45)',
+          borderRadius: 12, padding: '10px 14px', fontSize: 13, color: '#ffb3b3',
+          textAlign: 'center',
+        }}>
+          {error}
+        </div>
+      )}
+
       {/* Placeholder */}
       {!mechanism && (
         <div style={{
@@ -165,15 +186,6 @@ export default function AIMode({ overview = false, onOverviewToggle }) {
           <div style={{ fontSize: 15, fontWeight: 600, color: 'rgba(180,200,255,0.7)', letterSpacing: '0.02em' }}>
             Enter two reactants above to predict the mechanism
           </div>
-          {error && (
-            <div style={{
-              background: 'rgba(80,10,10,0.85)', border: '0.5px solid rgba(200,80,80,0.4)',
-              borderRadius: 12, padding: '10px 18px', fontSize: 13, color: '#ff8888',
-              maxWidth: 360, textAlign: 'center', pointerEvents: 'auto',
-            }}>
-              {error}
-            </div>
-          )}
         </div>
       )}
 

@@ -1,0 +1,94 @@
+{
+  "reactionName": "SN2 Substitution",
+  "reactionType": "organic",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "label": "Reactants",
+      "speciesName": "CH₃Br + OH⁻",
+      "speciesType": "reactant",
+      "narration": "Bromomethane and hydroxide ion — the classic SN2 setup. Hydroxide is the nucleophile and the carbon bearing bromine is the electrophilic center.",
+      "atoms": [
+        { "id": "c1",  "element": "C",  "position": [-1.0,  0.0,  0.0], "charge": 0 },
+        { "id": "br1", "element": "Br", "position": [-2.3,  0.0,  0.0], "charge": 0 },
+        { "id": "h1",  "element": "H",  "position": [-0.35, 1.1,  0.0], "charge": 0 },
+        { "id": "h2",  "element": "H",  "position": [-0.35,-1.1,  0.0], "charge": 0 },
+        { "id": "h3",  "element": "H",  "position": [-1.0,  0.0,  1.3], "charge": 0 },
+        { "id": "o1",  "element": "O",  "position": [ 2.0,  0.0,  0.0], "charge": -1 },
+        { "id": "h4",  "element": "H",  "position": [ 2.0,  1.3,  0.0], "charge": 0 }
+      ],
+      "bonds": [
+        { "id": "b_cbr",  "from": "c1", "to": "br1", "order": 1, "state": "normal" },
+        { "id": "b_ch1",  "from": "c1", "to": "h1",  "order": 1, "state": "normal" },
+        { "id": "b_ch2",  "from": "c1", "to": "h2",  "order": 1, "state": "normal" },
+        { "id": "b_ch3",  "from": "c1", "to": "h3",  "order": 1, "state": "normal" },
+        { "id": "b_oh",   "from": "o1", "to": "h4",  "order": 1, "state": "normal" }
+      ],
+      "arrows": [],
+      "flaskEffect": "none",
+      "flaskColor": "#d4e8d0",
+      "flaskState": "aqueous",
+      "temperature": "room"
+    },
+    {
+      "stepNumber": 2,
+      "label": "Transition State",
+      "speciesName": "Pentacoordinate TS",
+      "speciesType": "intermediate",
+      "narration": "In a single concerted step, hydroxide attacks carbon from the back face while bromine departs from the front. The carbon passes through a trigonal bipyramidal transition state with complete inversion of configuration.",
+      "atoms": [
+        { "id": "c1",  "element": "C",  "position": [ 0.0,  0.0,  0.0], "charge": 0 },
+        { "id": "br1", "element": "Br", "position": [-1.6,  0.0,  0.0], "charge": 0 },
+        { "id": "o1",  "element": "O",  "position": [ 1.6,  0.0,  0.0], "charge": 0 },
+        { "id": "h4",  "element": "H",  "position": [ 1.6,  1.3,  0.0], "charge": 0 },
+        { "id": "h1",  "element": "H",  "position": [ 0.0,  1.3,  0.0], "charge": 0 },
+        { "id": "h2",  "element": "H",  "position": [ 0.0, -1.3,  0.0], "charge": 0 },
+        { "id": "h3",  "element": "H",  "position": [ 0.0,  0.0,  1.3], "charge": 0 }
+      ],
+      "bonds": [
+        { "id": "b_cbr",  "from": "c1", "to": "br1", "order": 1, "state": "breaking" },
+        { "id": "b_co",   "from": "c1", "to": "o1",  "order": 1, "state": "forming" },
+        { "id": "b_oh",   "from": "o1", "to": "h4",  "order": 1, "state": "normal" },
+        { "id": "b_ch1",  "from": "c1", "to": "h1",  "order": 1, "state": "normal" },
+        { "id": "b_ch2",  "from": "c1", "to": "h2",  "order": 1, "state": "normal" },
+        { "id": "b_ch3",  "from": "c1", "to": "h3",  "order": 1, "state": "normal" }
+      ],
+      "arrows": [
+        { "from": "o1",   "to": "c1",  "type": "electron-push" },
+        { "from": "b_cbr","to": "br1", "type": "electron-push" }
+      ],
+      "flaskEffect": "fumes",
+      "flaskColor": "#d4e8d0",
+      "flaskState": "aqueous",
+      "temperature": "room"
+    },
+    {
+      "stepNumber": 3,
+      "label": "Products",
+      "speciesName": "CH₃OH + Br⁻",
+      "speciesType": "product",
+      "narration": "Methanol and bromide ion are the products. The reaction proceeded with complete inversion of stereochemistry — the hallmark of SN2 mechanisms.",
+      "atoms": [
+        { "id": "o1",  "element": "O",  "position": [-2.0,  0.0,  0.0], "charge": 0 },
+        { "id": "c1",  "element": "C",  "position": [-0.7,  0.0,  0.0], "charge": 0 },
+        { "id": "h4",  "element": "H",  "position": [-2.0,  1.3,  0.0], "charge": 0 },
+        { "id": "h1",  "element": "H",  "position": [-0.05, 1.1,  0.0], "charge": 0 },
+        { "id": "h2",  "element": "H",  "position": [-0.05,-1.1,  0.0], "charge": 0 },
+        { "id": "h3",  "element": "H",  "position": [-0.7,  0.0,  1.3], "charge": 0 },
+        { "id": "br1", "element": "Br", "position": [ 2.0,  0.0,  0.0], "charge": -1 }
+      ],
+      "bonds": [
+        { "id": "b_co",  "from": "o1", "to": "c1", "order": 1, "state": "normal" },
+        { "id": "b_oh",  "from": "o1", "to": "h4", "order": 1, "state": "normal" },
+        { "id": "b_ch1", "from": "c1", "to": "h1", "order": 1, "state": "normal" },
+        { "id": "b_ch2", "from": "c1", "to": "h2", "order": 1, "state": "normal" },
+        { "id": "b_ch3", "from": "c1", "to": "h3", "order": 1, "state": "normal" }
+      ],
+      "arrows": [],
+      "flaskEffect": "color-shift",
+      "flaskColor": "#e0f0d8",
+      "flaskState": "aqueous",
+      "temperature": "room"
+    }
+  ]
+}

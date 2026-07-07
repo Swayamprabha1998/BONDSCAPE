@@ -1,0 +1,81 @@
+{
+  "reactionName": "Acid-Base Neutralization",
+  "reactionType": "inorganic",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "label": "Reactants",
+      "speciesName": "HCl + NaOH",
+      "speciesType": "reactant",
+      "narration": "Two reactants — hydrochloric acid, a strong acid, and sodium hydroxide, a strong base — are brought together in aqueous solution.",
+      "atoms": [
+        { "id": "h1",  "element": "H",  "position": [-3.3, 0.0, 0.0], "charge": 0 },
+        { "id": "cl1", "element": "Cl", "position": [-2.0, 0.0, 0.0], "charge": 0 },
+        { "id": "na1", "element": "Na", "position": [ 2.3, 0.0, 0.0], "charge": 0 },
+        { "id": "o1",  "element": "O",  "position": [ 1.0, 0.0, 0.0], "charge": -1 },
+        { "id": "h2",  "element": "H",  "position": [ 1.0, 1.3, 0.0], "charge": 0 }
+      ],
+      "bonds": [
+        { "id": "b1", "from": "h1",  "to": "cl1", "order": 1, "state": "normal" },
+        { "id": "b2", "from": "na1", "to": "o1",  "order": 1, "state": "normal" },
+        { "id": "b3", "from": "o1",  "to": "h2",  "order": 1, "state": "normal" }
+      ],
+      "arrows": [],
+      "flaskEffect": "none",
+      "flaskColor": "#c8d8f0",
+      "flaskState": "aqueous",
+      "temperature": "room"
+    },
+    {
+      "stepNumber": 2,
+      "label": "Proton Transfer",
+      "speciesName": "Transition State",
+      "speciesType": "intermediate",
+      "narration": "Hydroxide acts as a nucleophile, attacking the proton from hydrochloric acid. The hydrogen-chlorine bond breaks as the oxygen-hydrogen bond forms in a single concerted step.",
+      "atoms": [
+        { "id": "cl1", "element": "Cl", "position": [-2.0, -0.65, 0.0], "charge": -1 },
+        { "id": "h1",  "element": "H",  "position": [-0.7,  0.0,  0.0], "charge": 0 },
+        { "id": "o1",  "element": "O",  "position": [ 0.6,  0.0,  0.0], "charge": 0 },
+        { "id": "h2",  "element": "H",  "position": [ 0.6,  1.3,  0.0], "charge": 0 },
+        { "id": "na1", "element": "Na", "position": [ 2.2,  0.65, 0.0], "charge": 1 }
+      ],
+      "bonds": [
+        { "id": "b1", "from": "h1", "to": "cl1", "order": 1, "state": "breaking" },
+        { "id": "b3", "from": "o1", "to": "h2",  "order": 1, "state": "normal" },
+        { "id": "b4", "from": "h1", "to": "o1",  "order": 1, "state": "forming" }
+      ],
+      "arrows": [
+        { "from": "o1",  "to": "h1",  "type": "electron-push" },
+        { "from": "b1",  "to": "cl1", "type": "electron-push" }
+      ],
+      "flaskEffect": "fizz",
+      "flaskColor": "#c8d8f0",
+      "flaskState": "aqueous",
+      "temperature": "room"
+    },
+    {
+      "stepNumber": 3,
+      "label": "Products",
+      "speciesName": "NaCl + H₂O",
+      "speciesType": "product",
+      "narration": "Neutralization is complete. Sodium chloride and water are formed. The acid and base have completely cancelled each other out, producing a neutral solution.",
+      "atoms": [
+        { "id": "na1", "element": "Na", "position": [-2.3,  0.0, 0.0], "charge": 1 },
+        { "id": "cl1", "element": "Cl", "position": [-1.0,  0.0, 0.0], "charge": -1 },
+        { "id": "o1",  "element": "O",  "position": [ 1.3,  0.0, 0.0], "charge": 0 },
+        { "id": "h1",  "element": "H",  "position": [ 0.65, 1.1, 0.0], "charge": 0 },
+        { "id": "h2",  "element": "H",  "position": [ 1.95, 1.1, 0.0], "charge": 0 }
+      ],
+      "bonds": [
+        { "id": "b1", "from": "na1", "to": "cl1", "order": 1, "state": "normal" },
+        { "id": "b2", "from": "o1",  "to": "h1",  "order": 1, "state": "normal" },
+        { "id": "b3", "from": "o1",  "to": "h2",  "order": 1, "state": "normal" }
+      ],
+      "arrows": [],
+      "flaskEffect": "crystal",
+      "flaskColor": "#e8f0ff",
+      "flaskState": "aqueous",
+      "temperature": "room"
+    }
+  ]
+}

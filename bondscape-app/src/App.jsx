@@ -1,30 +1,21 @@
 import { useState, useCallback } from 'react';
-import FlagshipMode from './modes/FlagshipMode';
-import AIMode from './modes/AIMode';
-import RehearsalMode from './modes/RehearsalMode';
+import LibraryMode from './modes/LibraryMode';
 import ModeMenu from './components/ModeMenu';
 import './styles/global.css';
 
 function App() {
-  const [mode,     setMode]     = useState('flagship');
+  const [mode,     setMode]     = useState('library');
   const [overview, setOverview] = useState(false);
 
   const handleModeChange = useCallback((m) => {
     setMode(m);
-    setOverview(false); // reset overview when switching modes
+    setOverview(false);
   }, []);
 
   const handleOverviewToggle = useCallback(() => setOverview(v => !v), []);
 
-  const showOverviewBtn = mode === 'flagship' || mode === 'ai';
-
   const renderMode = () => {
-    switch (mode) {
-      case 'flagship':  return <FlagshipMode  overview={overview} onOverviewToggle={handleOverviewToggle} />;
-      case 'ai':        return <AIMode        overview={overview} onOverviewToggle={handleOverviewToggle} />;
-      case 'rehearsal': return <RehearsalMode onModeChange={handleModeChange} />;
-      default:          return <FlagshipMode  overview={overview} onOverviewToggle={handleOverviewToggle} />;
-    }
+    return <LibraryMode overview={overview} onOverviewToggle={handleOverviewToggle} />;
   };
 
   return (
@@ -36,8 +27,7 @@ function App() {
         position: 'absolute', top: 14, right: 14, zIndex: 200,
         display: 'flex', alignItems: 'center', gap: 8,
       }}>
-        {showOverviewBtn && (
-          <button
+        <button
             onClick={handleOverviewToggle}
             title={overview ? 'Back to step view' : 'View full mechanism'}
             style={{
@@ -66,8 +56,7 @@ function App() {
             <span style={{ fontSize: 12, fontWeight: 600, color: '#88aaff', letterSpacing: '0.03em' }}>
               {overview ? 'Back' : 'Overview'}
             </span>
-          </button>
-        )}
+        </button>
 
         <ModeMenu currentMode={mode} onModeChange={handleModeChange} />
       </div>
